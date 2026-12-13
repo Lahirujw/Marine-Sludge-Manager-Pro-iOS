@@ -1,0 +1,215 @@
+tank,sounding_cm,volume_m3,source_cell
+Sludge M02,0.00,0.320,C10
+Sludge M02,5.00,1.230,C12
+Sludge M02,10.00,2.200,C14
+Sludge M02,15.00,3.260,C16
+Sludge M02,20.00,4.350,C18
+Sludge M02,25.00,5.480,C20
+Sludge M02,30.00,6.640,C22
+Sludge M02,35.00,7.820,C24
+Sludge M02,40.00,9.010,C26
+Sludge M02,45.00,10.210,C28
+Sludge M02,50.00,11.420,C30
+Sludge M02,55.00,12.620,C32
+Sludge M02,60.00,13.830,C34
+Sludge M02,65.00,15.030,C36
+Sludge M02,70.00,16.240,C38
+Sludge M02,75.00,17.440,C40
+Sludge M02,80.00,18.650,C42
+Sludge M02,85.00,19.850,C44
+Sludge M02,90.00,21.060,C46
+Sludge M02,95.00,22.260,C48
+Sludge M02,100.00,23.470,C50
+Sludge M02,105.00,24.670,C52
+Sludge M02,110.00,25.880,C54
+Sludge M02,115.00,27.080,C56
+Sludge M02,120.00,28.290,C58
+Sludge M02,125.00,29.490,C60
+Sludge M02,130.00,30.700,C62
+Sludge M02,140.00,33.110,C64
+Sludge M02,150.00,35.520,C66
+Sludge M02,155.00,36.720,C68
+Sludge M02,160.00,37.920,C70
+Sludge M02,165.00,39.130,C72
+Sludge M02,170.00,40.330,C74
+Sludge M02,175.00,41.530,C76
+Sludge M02,180.00,42.720,C78
+Sludge M02,185.00,43.900,C80
+Sludge M02,190.00,45.070,C82
+Sludge M02,195.00,46.230,C84
+Sludge M02,200.00,47.390,C86
+Sludge M02,205.00,48.530,C88
+Sludge M02,210.00,49.670,C90
+Sludge M02,215.00,50.800,C92
+Sludge M02,220.00,51.360,C94
+Oily Bilge M03,0.00,0.290,E10
+Oily Bilge M03,5.00,1.320,E12
+Oily Bilge M03,10.00,2.340,E14
+Oily Bilge M03,15.00,3.610,E16
+Oily Bilge M03,20.00,4.840,E18
+Oily Bilge M03,25.00,6.100,E20
+Oily Bilge M03,30.00,7.400,E22
+Oily Bilge M03,35.00,8.740,E24
+Oily Bilge M03,40.00,10.110,E26
+Oily Bilge M03,45.00,11.530,E28
+Oily Bilge M03,50.00,13.000,E30
+Oily Bilge M03,55.00,14.530,E32
+Oily Bilge M03,60.00,16.100,E34
+Oily Bilge M03,65.00,17.700,E36
+Oily Bilge M03,70.00,19.330,E38
+Oily Bilge M03,75.00,20.980,E40
+Oily Bilge M03,80.00,22.640,E42
+Oily Bilge M03,85.00,24.290,E44
+Oily Bilge M03,90.00,25.940,E46
+Oily Bilge M03,95.00,27.600,E48
+Oily Bilge M03,100.00,29.250,E50
+Oily Bilge M03,105.00,30.900,E52
+Oily Bilge M03,110.00,32.560,E54
+Oily Bilge M03,115.00,34.210,E56
+Oily Bilge M03,120.00,35.860,E58
+Oily Bilge M03,125.00,37.520,E60
+Oily Bilge M03,130.00,39.170,E62
+Oily Bilge M03,140.00,42.480,E64
+Oily Bilge M03,150.00,45.790,E66
+Oily Bilge M03,155.00,47.210,E68
+Oily Bilge M03,160.00,48.900,E70
+Oily Bilge M03,165.00,50.450,E72
+Oily Bilge M03,170.00,52.650,E74
+Oily Bilge M03,175.00,54.520,E76
+Oily Bilge M03,180.00,55.850,E78
+Oily Bilge M03,185.00,57.200,E80
+Oily Bilge M03,190.00,59.150,E82
+Oily Bilge M03,195.00,60.550,E84
+Oily Bilge M03,200.00,62.000,E86
+Oily Bilge M03,205.00,63.000,E88
+Oily Bilge M03,210.00,65.000,E90
+Oily Bilge M03,215.00,66.350,E92
+Oily Bilge M03,220.00,67.250,E94
+LO Purifier Sludge M16,0.00,0.260,I10
+LO Purifier Sludge M16,5.00,0.940,I12
+LO Purifier Sludge M16,10.00,1.610,I14
+LO Purifier Sludge M16,15.00,2.280,I16
+LO Purifier Sludge M16,20.00,2.960,I18
+LO Purifier Sludge M16,25.00,3.630,I20
+LO Purifier Sludge M16,30.00,4.300,I22
+LO Purifier Sludge M16,35.00,4.970,I24
+LO Purifier Sludge M16,40.00,5.640,I26
+LO Purifier Sludge M16,45.00,6.320,I28
+LO Purifier Sludge M16,50.00,6.990,I30
+LO Purifier Sludge M16,55.00,7.660,I32
+LO Purifier Sludge M16,60.00,8.330,I34
+LO Purifier Sludge M16,65.00,9.000,I36
+LO Purifier Sludge M16,70.00,9.670,I38
+LO Purifier Sludge M16,75.00,10.080,I40
+FO Purifier Sludge M17,0.00,3.960,K10
+FO Purifier Sludge M17,5.00,4.590,K12
+FO Purifier Sludge M17,10.00,5.210,K14
+FO Purifier Sludge M17,15.00,5.830,K16
+FO Purifier Sludge M17,20.00,6.450,K18
+FO Purifier Sludge M17,25.00,7.070,K20
+FO Purifier Sludge M17,30.00,7.690,K22
+FO Purifier Sludge M17,35.00,8.310,K24
+FO Purifier Sludge M17,40.00,8.930,K26
+FO Purifier Sludge M17,45.00,9.550,K28
+FO Purifier Sludge M17,50.00,10.170,K30
+FO Purifier Sludge M17,55.00,10.790,K32
+FO Purifier Sludge M17,60.00,11.410,K34
+FO Purifier Sludge M17,65.00,12.030,K36
+FO Purifier Sludge M17,70.00,12.650,K38
+FO Purifier Sludge M17,75.00,13.020,K40
+Piston Rod Drains PORT,0.00,0.000,M10
+Piston Rod Drains PORT,5.00,0.020,M12
+Piston Rod Drains PORT,10.00,0.040,M14
+Piston Rod Drains PORT,15.00,0.060,M16
+Piston Rod Drains PORT,20.00,0.080,M18
+Piston Rod Drains PORT,25.00,0.100,M20
+Piston Rod Drains PORT,30.00,0.120,M22
+Piston Rod Drains PORT,35.00,0.140,M24
+Piston Rod Drains PORT,40.00,0.160,M26
+Piston Rod Drains PORT,45.00,0.180,M28
+Piston Rod Drains PORT,50.00,0.200,M30
+Piston Rod Drains PORT,55.00,0.220,M32
+Piston Rod Drains PORT,60.00,0.240,M34
+Piston Rod Drains PORT,65.00,0.260,M36
+Piston Rod Drains PORT,70.00,0.280,M38
+Piston Rod Drains PORT,75.00,0.300,M40
+Piston Rod Drains PORT,80.00,0.320,M42
+Piston Rod Drains PORT,85.00,0.340,M44
+Piston Rod Drains PORT,90.00,0.360,M46
+Piston Rod Drains PORT,95.00,0.380,M48
+Piston Rod Drains PORT,100.00,0.400,M50
+Piston Rod Drains STBD,0.00,0.000,M10
+Piston Rod Drains STBD,5.00,0.020,M12
+Piston Rod Drains STBD,10.00,0.040,M14
+Piston Rod Drains STBD,15.00,0.060,M16
+Piston Rod Drains STBD,20.00,0.080,M18
+Piston Rod Drains STBD,25.00,0.100,M20
+Piston Rod Drains STBD,30.00,0.120,M22
+Piston Rod Drains STBD,35.00,0.140,M24
+Piston Rod Drains STBD,40.00,0.160,M26
+Piston Rod Drains STBD,45.00,0.180,M28
+Piston Rod Drains STBD,50.00,0.200,M30
+Piston Rod Drains STBD,55.00,0.220,M32
+Piston Rod Drains STBD,60.00,0.240,M34
+Piston Rod Drains STBD,65.00,0.260,M36
+Piston Rod Drains STBD,70.00,0.280,M38
+Piston Rod Drains STBD,75.00,0.300,M40
+Piston Rod Drains STBD,80.00,0.320,M42
+Piston Rod Drains STBD,85.00,0.340,M44
+Piston Rod Drains STBD,90.00,0.360,M46
+Piston Rod Drains STBD,95.00,0.380,M48
+Piston Rod Drains STBD,100.00,0.400,M50
+Scavenge Air Drains PORT,0.00,0.000,O10
+Scavenge Air Drains PORT,5.00,0.020,O12
+Scavenge Air Drains PORT,10.00,0.040,O14
+Scavenge Air Drains PORT,15.00,0.060,O16
+Scavenge Air Drains PORT,20.00,0.080,O18
+Scavenge Air Drains PORT,25.00,0.100,O20
+Scavenge Air Drains PORT,30.00,0.120,O22
+Scavenge Air Drains PORT,35.00,0.140,O24
+Scavenge Air Drains PORT,40.00,0.160,O26
+Scavenge Air Drains PORT,45.00,0.180,O28
+Scavenge Air Drains PORT,50.00,0.200,O30
+Scavenge Air Drains PORT,55.00,0.220,O32
+Scavenge Air Drains PORT,60.00,0.240,O34
+Scavenge Air Drains PORT,65.00,0.260,O36
+Scavenge Air Drains PORT,70.00,0.280,O38
+Scavenge Air Drains PORT,75.00,0.300,O40
+Scavenge Air Drains PORT,80.00,0.320,O42
+Scavenge Air Drains PORT,85.00,0.340,O44
+Scavenge Air Drains PORT,90.00,0.360,O46
+Scavenge Air Drains PORT,95.00,0.380,O48
+Scavenge Air Drains PORT,100.00,0.400,O50
+Scavenge Air Drains STBD,0.00,0.000,O10
+Scavenge Air Drains STBD,5.00,0.020,O12
+Scavenge Air Drains STBD,10.00,0.040,O14
+Scavenge Air Drains STBD,15.00,0.060,O16
+Scavenge Air Drains STBD,20.00,0.080,O18
+Scavenge Air Drains STBD,25.00,0.100,O20
+Scavenge Air Drains STBD,30.00,0.120,O22
+Scavenge Air Drains STBD,35.00,0.140,O24
+Scavenge Air Drains STBD,40.00,0.160,O26
+Scavenge Air Drains STBD,45.00,0.180,O28
+Scavenge Air Drains STBD,50.00,0.200,O30
+Scavenge Air Drains STBD,55.00,0.220,O32
+Scavenge Air Drains STBD,60.00,0.240,O34
+Scavenge Air Drains STBD,65.00,0.260,O36
+Scavenge Air Drains STBD,70.00,0.280,O38
+Scavenge Air Drains STBD,75.00,0.300,O40
+Scavenge Air Drains STBD,80.00,0.320,O42
+Scavenge Air Drains STBD,85.00,0.340,O44
+Scavenge Air Drains STBD,90.00,0.360,O46
+Scavenge Air Drains STBD,95.00,0.380,O48
+Scavenge Air Drains STBD,100.00,0.400,O50
+OWS Sludge,0.00,0.000,Q10
+OWS Sludge,5.00,0.110,Q12
+OWS Sludge,10.00,0.220,Q14
+OWS Sludge,15.00,0.330,Q16
+OWS Sludge,20.00,0.440,Q18
+OWS Sludge,25.00,0.550,Q20
+OWS Sludge,30.00,0.660,Q22
+OWS Sludge,35.00,0.770,Q24
+OWS Sludge,40.00,0.880,Q26
+OWS Sludge,45.00,0.990,Q28
+OWS Sludge,50.00,1.110,Q30
+OWS Sludge,55.00,1.220,Q32

@@ -1,0 +1,47 @@
+name: iOS QA
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+  pull_request:
+permissions:
+  contents: read
+concurrency:
+  group: ios-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  qa:
+    runs-on: macos-15
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - name: Toolchain information
+        run: |
+          xcodebuild -version
+          swift --version
+          xcodebuild -showsdks
+      - name: Core XCTest suite
+        shell: bash
+        run: |
+          set -o pipefail
+          mkdir -p qa-output
+          swift test 2>&1 | tee qa-output/swift-tests.log
+      - name: Install XcodeGen
+        run: command -v xcodegen || brew install xcodegen
+      - name: Generate Xcode project
+        run: xcodegen generate --spec project.yml
+      - name: Compile unsigned iOS simulator app
+        shell: bash
+        run: |
+          set -o pipefail
+          xcodebuild -project MarineSludgeManager.xcodeproj -scheme MarineSludgeManager -configuration Debug -destination 'generic/platform=iOS Simulator' -derivedDataPath DerivedData CODE_SIGNING_ALLOWED=NO build 2>&1 | tee qa-output/xcode-build.log
+      - name: Upload QA artifacts
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: ios-qa-reports
+          path: |
+            qa-output/
+            MarineSludgeManager.xcodeproj/
+            DerivedData/Build/Products/Debug-iphonesimulator/*.app
+          retention-days: 7

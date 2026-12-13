@@ -1,0 +1,15 @@
+.build/
+.swiftpm/
+DerivedData/
+MarineSludgeManager.xcodeproj/
+*.xcuserstate
+xcuserdata/
+.DS_Store
+*.ipa
+*.p12
+*.mobileprovision
+*.p8
+.env*
+qa-output/
+backups/
+exports/
