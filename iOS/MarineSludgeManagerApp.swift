@@ -37,7 +37,7 @@ struct CalculatorView: View {
                     }.padding(18).background(Color(uiColor: .secondarySystemBackground), in: RoundedRectangle(cornerRadius: 18))
                     VStack(alignment:.leading,spacing:8){
                         Label("Development preview", systemImage: "hammer").font(.headline)
-                        Text("Tank calculator only. Daily Register, Transfers, reconciliation, inventory charts, history and backup import/export are not yet implemented. Do not use this preview as an operational record or substitute for authorised vessel tables.").font(.footnote)
+                        Text("V0.2.0: Tank calculator. Transfer replay and M02 reconciliation engines are implemented and tested, but their entry screens, persistent Daily Register, inventory charts, history and backup import/export are not yet implemented. Do not use this preview as an operational record or substitute for authorised vessel tables.").font(.footnote)
                     }.padding(16).frame(maxWidth:.infinity,alignment:.leading).background(Color(uiColor:.secondarySystemBackground),in:RoundedRectangle(cornerRadius:16))
                 }.padding(20)
             }.background(navy).navigationBarHidden(true)

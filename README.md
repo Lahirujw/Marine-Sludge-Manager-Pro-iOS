@@ -1,19 +1,12 @@
-# Marine Sludge Manager Pro — iOS development preview 0.1.0
+# Marine Sludge Manager Pro — iOS development preview 0.2.0
 
-First-stage native SwiftUI port of the Android 2.9.2 source. This is a calculator and build-validation foundation, NOT a complete replacement or operational record system. No Firebase or analytics dependencies. iOS 17 minimum; iPhone/iPad build targets, layout not yet device-tested.
+Native SwiftUI port of the Android 2.9.2 source, now including the platform-independent ledger replay and M02 reconciliation engines. Calculator UI only; not an operational record system. No Firebase or analytics dependencies. iOS 17 minimum.
 
-## Windows setup
-Copy the contents of this ZIP into the separate cloned iOS repository root (not Android). Keep its existing `.git` directory. Replace the initial README and .gitignore only if they contain no unrelated work. Open in VS Code, commit `iOS 0.1.0 - calibration foundation`, push origin, open Actions > iOS QA. Keep the repository private. Obtain permission before uploading/distributing vessel-specific calibration and reference test data; do not add operational records, keys or credentials.
+## Update on Windows
+Extract the replacement ZIP into your existing iOS repository root, preserving the `.git` directory. Replace the existing project.yml, README.md and iOS/MarineSludgeManagerApp.swift; the two new Swift files are added under Sources and Tests. Commit `iOS V0.2.0 - Transfer engine and M02 reconciliation`, push origin and inspect iOS QA. The existing working GitHub workflow is retained; its Node.js deprecation warning is not addressed in this update. Keep the repository private and obtain permission before uploading vessel calibration data.
 
-## Build
-`swift test` runs the platform-independent core tests. `xcodegen generate --spec project.yml` on macOS generates the Xcode project; open it in Xcode, or use the provided CI workflow. GitHub macOS runner usage is subject to plan limits. The unsigned simulator application cannot be installed on a physical iPhone; signing and device testing are separate steps.
+## Validation
+Run `swift test` for 25 tests: the previous nine, 14 ported Android ledger tests, and two new M02 summary tests. All passed in Linux Swift 6.2.1. Xcode compilation of this version is pending. Calibration and reference CSV remain unchanged from V0.1.0. The M02 example verifies 31.2 opening + 6 incoming - 28 discharge = 9.2 theoretical; 9.1 measured closing and -0.1 m3 adjustment.
 
-## Included
-- Original calibration asset (12 active tanks + legacy M07), same interpolation/inverse tolerance and plateau behaviour as Android. The original CSV validates 214 points for nine transfer tanks; monitoring tanks do not have independent full reference validation.
-- Sounding/volume calculator with two-decimal reverse sounding and unchanged displayed input volume.
-- Transfer chronology normalization and ordering core (not a transfer UI).
-- Nine ported XCTest cases (five calibration, four chronology), tested on Linux Swift 6.2.1.
-- SwiftUI calculator and XcodeGen project configuration; macOS compilation not yet verified.
-
-## Not yet implemented
-Daily register, transfer ledger and snapshots, reconciliation, history/edit/delete, inventory graphs, calibration editing, scan parsing, persistence, CSV/JSON backup interoperability, full Android UI, remaining 24 Android test equivalents, app icon and distribution signing. Do not use for actual vessel recordkeeping. The Android source is unchanged. Use approved tables and independent calculations for operational decisions.
+## Scope
+Ledger engine supports internal transfers, other sources (manual volume or measured final sounding), shore discharge, chronological recalculation, saved snapshots, next-day carry, invalid-operation flags and morning reconciliation. The SwiftUI calculator remains the only user-facing functional screen. Ledger persistence, Daily Register, transfer entry, history, inventory charts, backup interchange, storage tests and device verification are future stages. The port preserves Android replay semantics including limitations around later saved snapshots after historical edits; further validation is required. Do not use this preview for actual vessel recordkeeping. The unsigned simulator app cannot be installed directly on iPhone. No changes to Android source.
