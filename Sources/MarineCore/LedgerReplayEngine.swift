@@ -3,6 +3,9 @@ import Foundation
 public struct Reading: Codable, Equatable {
     public var am: Double?, pm: Double?, notes: String, morningTime: String?, morningApproximate: Bool
     public init(am: Double? = nil, pm: Double? = nil, notes: String = "", morningTime: String? = nil, morningApproximate: Bool = false) { self.am=am; self.pm=pm; self.notes=notes; self.morningTime=morningTime; self.morningApproximate=morningApproximate }
+    enum CodingKeys: String, CodingKey { case am,pm,notes,morningTime,morningApproximate }
+    public init(from decoder: Decoder) throws { let c=try decoder.container(keyedBy:CodingKeys.self); am=try c.decodeIfPresent(Double.self,forKey:.am);pm=try c.decodeIfPresent(Double.self,forKey:.pm);notes=try c.decodeIfPresent(String.self,forKey:.notes) ?? "";morningTime=try c.decodeIfPresent(String.self,forKey:.morningTime);morningApproximate=try c.decodeIfPresent(Bool.self,forKey:.morningApproximate) ?? false }
+
 }
 public struct Transfer: Codable, Equatable {
     public var id: Int64, date: String, source: String, receiver: String

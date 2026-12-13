@@ -1,0 +1,29 @@
+import Foundation
+import XCTest
+@testable import MarineCore
+
+final class RecordStoreTests:XCTestCase {
+    let day="2026-12-12", next="2026-12-13", m02="Sludge M02", m03="Oily Bilge M03"
+    func withStore(_ body:(RecordStore,URL)throws->Void)throws {
+        let dir=FileManager.default.temporaryDirectory.appendingPathComponent(UUID().uuidString)
+        defer{try? FileManager.default.removeItem(at:dir)}
+        let url=dir.appendingPathComponent("records.json");let store=try RecordStore(url:url,engine:TankEngine());try body(store,url)
+    }
+    func seeded(_ s:RecordStore)throws{try s.saveRegister(day:day,rows:[m02:Reading(am:100,notes:"keep",morningTime:"08:30"),m03:Reading(am:80)]);try s.saveRegister(day:next,rows:[m02:Reading(am:100)])}
+    func movement(_ s:RecordStore,id:Int64=1,date:String?=nil)throws->Transfer{Transfer(id:id,date:date ?? day,source:"Other Sources",receiver:m02,receiverAfterCm:120,operationTime:"09:00")}
+    func csv(_ cm:Double=120)->String{"Date,M02,M03,M16,M17,OWS,SA05,SA06,L009,L010\n\(day),\(cm),10,10,10,10,10,10,10,10\n"}
+    func testImportSkipsExistingAndPreservesOtherDates()throws{try withStore{s,u in try seeded(s);try s.saveTransfer(movement(s));let old=s.data;XCTAssertEqual(try s.importSoundings(csv(),replace:false),7);XCTAssertEqual(try s.importSoundings(csv(),replace:false),0);let loaded=try RecordStore(url:u,engine:s.engine);XCTAssertEqual(loaded.data.readings[day]?[m02],old.readings[day]?[m02]);XCTAssertEqual(loaded.data.readings[next],old.readings[next]);XCTAssertEqual(loaded.data.transfers,old.transfers)}}
+    func testImportReplacementPreservesNotesAndClearsTime()throws{try withStore{s,u in try s.saveRegister(day:day,rows:[m02:Reading(am:100,pm:105,notes:"keep",morningTime:"08:30")]);_=try s.importSoundings(csv(),replace:true);let r=try RecordStore(url:u,engine:s.engine).data.readings[day]?[m02];XCTAssertEqual(r,Reading(am:120,pm:105,notes:"keep",morningApproximate:true))}}
+    func testBackupRoundTrip()throws{try withStore{s,u in try seeded(s);try s.saveTransfer(movement(s));var d=s.data;d.manualSoundings=[ManualSounding(id:2,date:next,time:"10:00",tank:m03,cm:50.25,note:"check")];d.settings["reconciliation_note_"+day]="checked";try s.commit(d);let target=try RecordStore(url:u.deletingLastPathComponent().appendingPathComponent("other.json"),engine:s.engine);try target.restore(s.backup());XCTAssertEqual(target.data,d);XCTAssertEqual(target.data.dates,[day,next])}}
+    func testAndroidOmittedFields()throws{try withStore{s,_ in let raw="""
+        {"format":"MarineSludgeManager","schemaVersion":2,"data":{"readings":{"2026-12-12":{"Sludge M02":{"am":100,"notes":"physical"}}},"transfers":[],"settings":{}}}
+        """;try s.restore(Data(raw.utf8));XCTAssertEqual(s.data.readings[day]?[m02],Reading(am:100,notes:"physical"))}}
+    func testDuplicateIDsRejected()throws{try withStore{s,u in try seeded(s);try s.saveTransfer(movement(s));let old=s.data;var d=old;d.transfers+=d.transfers;let backup=try JSONEncoder().encode(BackupEnvelope(data:d));XCTAssertThrowsError(try s.restore(backup));XCTAssertEqual(s.data,old);XCTAssertEqual(try RecordStore(url:u,engine:s.engine).data,old)}}
+    func testFailedCommitDoesNotReplaceLiveData()throws{try withStore{s,u in try seeded(s);try s.saveTransfer(movement(s));let old=s.data;try FileManager.default.removeItem(at:u);try FileManager.default.createDirectory(at:u,withIntermediateDirectories:false);XCTAssertThrowsError(try s.replaceTransfers(day:day,rows:[]));XCTAssertEqual(s.data,old)}}
+    func testReplaceAndDeletePreserveOtherDates()throws{try withStore{s,u in try seeded(s);try s.saveTransfer(movement(s));try s.saveTransfer(movement(s,id:2,date:next));let original=s.data;var t=original.transfers.first!;t.note="edited";try s.saveTransfer(t);XCTAssertEqual(s.data.transfers.first{$0.id==1}?.note,"edited");try s.replaceTransfers(day:day,rows:[]);let loaded=try RecordStore(url:u,engine:s.engine);XCTAssertEqual(loaded.data.transfers,original.transfers.filter{$0.date==next});XCTAssertEqual(loaded.data.readings,original.readings)}}
+    func testMovingTransferPreservesID()throws{try withStore{s,u in try seeded(s);try s.saveTransfer(movement(s));var t=s.data.transfers.first!;t.date=next;try s.saveTransfer(t,originalDate:day);let loaded=try RecordStore(url:u,engine:s.engine);XCTAssertEqual(loaded.data.transfers.count,1);XCTAssertEqual(loaded.data.transfers.first?.date,next);XCTAssertEqual(loaded.data.transfers.first?.id,1)}}
+    func testCorrectedRegisterAndSnapshotsTogether()throws{try withStore{s,u in try seeded(s);try s.saveTransfer(movement(s));try s.saveRegister(day:day,rows:[m02:Reading(am:105,morningTime:"08:30")]);let loaded=try RecordStore(url:u,engine:s.engine);XCTAssertEqual(loaded.data.readings[day]?[m02]?.am,105);XCTAssertEqual(loaded.data.transfers.first!.openingM3!,try s.engine.volume(m02,105),accuracy:1e-9)}}
+    func testFailedCorrectionPreservesReadingAndSnapshot()throws{try withStore{s,u in try seeded(s);try s.saveTransfer(movement(s));let old=s.data;XCTAssertThrowsError(try s.saveRegister(day:day,rows:[m02:Reading(am:130)]));XCTAssertEqual(s.data,old);XCTAssertEqual(try RecordStore(url:u,engine:s.engine).data,old)}}
+    func testPreciseReverseSurvivesStorage()throws{try withStore{s,u in let cm=try s.engine.sounding(m02,32.2);try s.saveRegister(day:day,rows:[m02:Reading(am:cm)]);let loaded=try RecordStore(url:u,engine:s.engine);XCTAssertEqual(loaded.data.readings[day]![m02]!.am!,cm,accuracy:1e-10);XCTAssertEqual(loaded.data.ledger(s.engine).replay(day).balances[m02]!,32.2,accuracy:1e-9)}}
+    func testInvalidCSVDoesNotMutateData()throws{try withStore{s,u in try seeded(s);let old=s.data;XCTAssertThrowsError(try s.importSoundings(csv(9999),replace:true));XCTAssertEqual(s.data,old);XCTAssertEqual(try RecordStore(url:u,engine:s.engine).data,old)}}
+}
